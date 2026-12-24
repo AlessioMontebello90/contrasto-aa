@@ -9,7 +9,7 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 - [x] 1. Il progetto nasce con Vite, React e TypeScript
 - [x] 2. Prima pubblicazione: repo su GitHub e demo su Vercel
 - [x] 3. Font del portfolio, ospitati insieme al sito
-- [ ] 4. Funzioni tipizzate: dal codice esadecimale al rapporto di contrasto
+- [x] 4. Funzioni tipizzate: dal codice esadecimale al rapporto di contrasto
 - [ ] 5. Primi test con Vitest (nuova dipendenza, da approvare)
 - [ ] 6. Input controllati: i due colori e l'esito AA
 - [ ] 7. La variante leggibile più vicina, con i suoi test
@@ -55,3 +55,16 @@ Su GitHub apri la lista dei commit e clicca la spunta verde accanto a `f057106`,
 ### Da consolidare
 
 Con `npm run dev` attivo apri gli strumenti per sviluppatori del browser. In Network, con il filtro "Font", ricarica la pagina: compaiono solo i tre file `latin`. Poi in Elements seleziona il titolo e, nella scheda Computed, scorri fino a "Rendered Fonts": c'è Bricolage Grotesque. Infine in `src/index.css` cambia `"DM Sans Variable"` in `"DM Sans Variabile"` dentro `--font-body`: il testo passa al font di sistema senza nessun errore. Rimetti il nome giusto.
+
+## Milestone 4 — Funzioni tipizzate per il contrasto
+
+- **Logica separata dalla pagina:** `src/contrast.ts` non sa niente di React né della pagina: riceve valori e restituisce valori. Sono *funzioni pure*: con gli stessi dati in ingresso danno sempre lo stesso risultato e non cambiano niente fuori da sé. Per questo si possono provare da sole (tappa 5) e usare nella pagina (tappa 6). Finché nessun file le importa, Vite non le mette nella build.
+- **Tipo oggetto:** `type Rgb = { r: number; g: number; b: number }` descrive la forma di un colore. Un oggetto senza `b`, o con `b: "44"`, viene segnalato da TypeScript prima ancora di eseguire il codice.
+- **`Rgb | null`:** `parseHex` restituisce un colore oppure `null` se il codice non è valido, come `"blu"` o `"#12345"`. TypeScript non accetta il risultato in `contrastRatio` finché un `if` non esclude `null` (errore TS2345): è il *narrowing* della Milestone 1. Così un codice sbagliato non diventa mai un calcolo sbagliato.
+- **Espressione regolare:** `/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i` descrive i codici accettati: `#` facoltativo, poi 3 o 6 cifre esadecimali, maiuscole o minuscole (la `i` finale). `^` e `$` significano "dall'inizio alla fine", quindi niente caratteri in più. La forma corta `#fff` diventa `#ffffff` raddoppiando ogni cifra.
+- **La formula delle WCAG:** i valori da 0 a 255 non sono proporzionali alla luce. Il grigio `#808080`, a metà scala, emette circa il 22% della luce del bianco, non il 50%: per questo `toLinear` li riporta su una scala lineare. Poi la luminanza pesa i canali come l'occhio, più sensibile al verde: verde 72%, rosso 21%, blu 7%. Il rapporto è `(chiaro + 0,05) / (scuro + 0,05)`: 1 per due colori uguali, 21 per nero e bianco.
+- **Verifica su valori noti:** Node sa eseguire direttamente i file `.ts`, e 20 controlli lo confermano: nero e bianco danno 21, inchiostro su carta 18,04 come nel commento di `src/index.css`, `#767676` su bianco 4,54 (supera la soglia AA di 4,5) e `#777777` 4,48 (non la supera). Nella tappa 5 questi controlli diventano test veri.
+
+### Da consolidare
+
+In `src/contrast.ts` passa il mouse sopra `parseHex`: VS Code mostra il commento e il tipo `Rgb | null`. Poi, in fondo al file, scrivi per prova `contrastRatio(parseHex("#fff"), parseHex("#000"));` e guarda la sottolineatura rossa: TypeScript chiede di gestire il caso `null`. Cancella la riga.
