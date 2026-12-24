@@ -98,3 +98,173 @@ h1 {
   box-shadow: var(--shadow);
   line-height: 1.2;
 }
+
+/* Strumento */
+
+.tool-section {
+  max-width: 62rem;
+  margin-top: clamp(3rem, 8vw, 5rem);
+}
+
+.section-title,
+.ratio-label {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* minmax(0, 1fr): senza, la colonna non scende sotto la larghezza minima di un <input> e a 320px esce dalla pagina. */
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.color-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.color-field-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Senza un colore valido il campione resta tratteggiato; con un colore valido lo stile inline lo sostituisce. */
+.color-swatch,
+.preview-empty {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-paper) 0 6px,
+    var(--color-paper-band) 6px 12px
+  );
+}
+
+.color-swatch {
+  flex: none;
+  width: 3.1rem;
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.color-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-paper);
+  box-shadow: var(--shadow);
+  color: var(--color-ink);
+  font: 700 1.05rem var(--font-mono);
+}
+
+/* Il bordo tratteggiato segnala l'errore anche a chi non distingue i colori. */
+.color-field input[aria-invalid="true"] {
+  border-style: dashed;
+}
+
+.field-error {
+  margin: 0.85rem 0 0;
+  padding: 0.35rem 0.6rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-pink);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 52rem) {
+  .result {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.preview {
+  min-height: 10rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-large);
+  overflow-wrap: anywhere;
+}
+
+/* 24px: da questa misura le WCAG considerano il testo "grande". */
+.preview-large {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.preview-normal {
+  margin: 0;
+}
+
+.summary p {
+  margin: 0;
+}
+
+.ratio {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 9vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.verdicts {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verdict {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: var(--border);
+  font-weight: 700;
+}
+
+.verdict small {
+  display: block;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.verdict-chip {
+  padding: 0.3rem 0.6rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-pink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.verdict-chip[data-passes="true"] {
+  background: var(--color-sky);
+}

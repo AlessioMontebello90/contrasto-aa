@@ -27,9 +27,10 @@ Contrasto AA è un piccolo strumento web: confronta due colori, calcola il loro 
 ## Verifica
 
 - `npm run typecheck` controlla i tipi TypeScript.
+- `npm test` esegue i test con Vitest; i file `*.test.ts` stanno accanto al codice che verificano.
 - `npm run build` controlla i tipi e crea la build di produzione in `dist/`.
 - Per l'anteprima locale usa `npm run dev`; controlla la pagina a 320px e su desktop.
-- A fine tappa e prima del push: `npm run typecheck` e `npm run build`.
+- A fine tappa e prima del push: `npm run typecheck`, `npm test` e `npm run build`.
 
 ## Pubblicazione
 

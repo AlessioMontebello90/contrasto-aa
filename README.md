@@ -21,9 +21,10 @@ npm run dev
 | --- | --- |
 | `npm run dev` | avvia il server di sviluppo, che aggiorna la pagina a ogni salvataggio |
 | `npm run typecheck` | controlla i tipi TypeScript |
+| `npm test` | esegue i test con Vitest e mostra il nome di ogni test |
 | `npm run build` | controlla i tipi e crea in `dist/` la versione da pubblicare |
 | `npm run preview` | mostra in locale la versione creata da `build` |
 
 ## Tecnologie
 
-React 19, TypeScript 7 in modalità strict, Vite 8. Demo pubblicata su Vercel: ogni push su `main` la aggiorna.
+React 19, TypeScript 7 in modalità strict, Vite 8, test con Vitest. Demo pubblicata su Vercel: ogni push su `main` la aggiorna.

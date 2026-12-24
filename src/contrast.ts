@@ -56,3 +56,28 @@ export function contrastRatio(first: Rgb, second: Rgb): number {
   const darker = Math.min(relativeLuminance(first), relativeLuminance(second));
   return (lighter + 0.05) / (darker + 0.05);
 }
+
+/** Per le WCAG il testo è "grande" da 24px, oppure da circa 19px in grassetto. */
+export type TextSize = "normal" | "large";
+
+/** Contrasto minimo del livello AA (criterio 1.4.3): 4,5 per il testo normale, 3 per quello grande. */
+export function aaThreshold(size: TextSize): number {
+  return size === "large" ? 3 : 4.5;
+}
+
+/** Confronta il valore esatto, mai arrotondato: 4,4999 non supera 4,5. */
+export function passesAA(ratio: number, size: TextSize): boolean {
+  return ratio >= aaThreshold(size);
+}
+
+/** Il rapporto come si scrive di solito, per esempio "18,04:1". Tronca invece di arrotondare, come passesAA. */
+export function formatRatio(ratio: number): string {
+  const truncated = Math.floor(ratio * 100) / 100;
+  return `${truncated.toLocaleString("it-IT")}:1`;
+}
+
+/** Il colore come codice "#rrggbb", il percorso inverso di parseHex. */
+export function toHex(color: Rgb): string {
+  const channel = (value: number) => value.toString(16).padStart(2, "0");
+  return `#${channel(color.r)}${channel(color.g)}${channel(color.b)}`;
+}

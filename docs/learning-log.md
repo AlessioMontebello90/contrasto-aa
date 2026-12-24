@@ -10,8 +10,8 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 - [x] 2. Prima pubblicazione: repo su GitHub e demo su Vercel
 - [x] 3. Font del portfolio, ospitati insieme al sito
 - [x] 4. Funzioni tipizzate: dal codice esadecimale al rapporto di contrasto
-- [ ] 5. Primi test con Vitest (nuova dipendenza, da approvare)
-- [ ] 6. Input controllati: i due colori e l'esito AA
+- [x] 5. Primi test con Vitest
+- [x] 6. Input controllati: i due colori e l'esito AA
 - [ ] 7. La variante leggibile più vicina, con i suoi test
 - [ ] 8. Rifinitura e pubblicazione: accessibilità, metadati, README con screenshot e cosa si è imparato, poi il push finale
 - [ ] 9. Nel portfolio: la scheda del progetto nella sezione Progetti
@@ -68,3 +68,30 @@ Con `npm run dev` attivo apri gli strumenti per sviluppatori del browser. In Net
 ### Da consolidare
 
 In `src/contrast.ts` passa il mouse sopra `parseHex`: VS Code mostra il commento e il tipo `Rgb | null`. Poi, in fondo al file, scrivi per prova `contrastRatio(parseHex("#fff"), parseHex("#000"));` e guarda la sottolineatura rossa: TypeScript chiede di gestire il caso `null`. Cancella la riga.
+
+## Milestone 5 — Primi test con Vitest
+
+- **Perché i test:** nella tappa 4 i 20 controlli erano un comando lanciato a mano una volta. Ora stanno in `src/contrast.test.ts` e si ripetono con `npm test` in meno di un secondo: se una modifica futura rompe un calcolo, lo si scopre subito.
+- **Una dipendenza solo per lo sviluppo:** `vitest` sta in `devDependencies` perché non finisce nel sito pubblicato. Usa la stessa configurazione di Vite, quindi legge TypeScript senza impostazioni in più, e riusa il Vite già installato invece di scaricarne un'altra copia.
+- **Come si legge un test:** `describe("contrastRatio", …)` raggruppa i test di una funzione; `it("vale 21 tra nero e bianco…", …)` descrive un comportamento; `expect(valore).toBe(21)` è il controllo. Con `--reporter=verbose` `npm test` stampa il nome di ogni test, che si legge come la descrizione di cosa fa il codice.
+- **Il controllo giusto per ogni valore:** `toBe` per un valore esatto (`21`), `toEqual` per confrontare il contenuto di due oggetti (`{ r: 16, g: 18, b: 44 }`), `toBeNull` per i codici non validi. Per i numeri con la virgola si usa `toBeCloseTo(18.04, 2)`, uguale fino alla seconda cifra decimale, perché il risultato vero è 18,0427. Per la soglia AA conta il significato: `toBeGreaterThanOrEqual(4.5)`.
+- **Un aiuto nel test:** la funzione `hex` trasforma un codice in `Rgb` e lancia un errore se il codice è sbagliato. Così TypeScript sa che il risultato non è mai `null` (*narrowing* con `throw`), e un errore di battitura nel test non passa inosservato.
+- **Un test deve poter fallire:** per prova il peso del verde è stato cambiato da 0,7152 a 0,7. Sono falliti 4 test su 10, con messaggi chiari ("expected 0.9848 to be 1"); i test di `parseHex` sono rimasti verdi, indicando proprio la funzione rotta. Il test della soglia AA, da solo, non se ne sarebbe accorto: per questo servono test da più punti di vista. Poi il file è stato ripristinato.
+
+### Da consolidare
+
+Lancia `npm test` e leggi i nomi dei test. Poi in `src/contrast.ts` cambia il primo `0.05` in `0.06` nella riga `return` di `contrastRatio`, salva e lancia di nuovo `npm test`: guarda quali test falliscono e cosa dicono i messaggi. Rimetti `0.05` e controlla che tornino tutti verdi.
+
+## Milestone 6 — Input controllati: la pagina diventa uno strumento
+
+- **Stato con `useState`:** `const [text, setText] = useState("#10122c")` crea un valore che React ricorda tra un disegno della pagina e l'altro, insieme alla funzione per cambiarlo. TypeScript deduce da solo il tipo `string` dal valore iniziale. Quando si chiama `setText`, React ridisegna il componente con il valore nuovo.
+- **Input controllato:** il campo mostra sempre lo stato (`value={value}`) e a ogni tasto l'evento `onChange` lo aggiorna (`onChange(event.target.value)`). La fonte della verità è lo stato, non il campo: per questo campione, anteprima e risultato cambiano insieme mentre si scrive.
+- **Una funzione come prop:** `ColorField` riceve `onChange: (value: string) => void`, un tipo che descrive una funzione. `App` le passa direttamente `setText` o `setBackground`: il campo non sa dove finisce il valore, lo comunica e basta. Così lo stesso componente serve due volte, con props diverse.
+- **Valori derivati:** il colore letto con `parseHex`, il rapporto e gli esiti non sono stati a parte: si ricalcolano dallo stato a ogni disegno. Tenerli in un secondo `useState` rischierebbe di farli disallineare.
+- **Esito accessibile:** rapporto ed esiti stanno in un contenitore `role="status"`, che gli screen reader leggono quando cambia. "Supera AA" e "Non supera AA" sono scritti a parole: azzurro e rosa, e i simboli ✓ ✗ nascosti agli screen reader, aiutano ma non sono l'unico segnale. Un codice sbagliato ha `aria-invalid`, un messaggio collegato con `aria-describedby` e il bordo tratteggiato.
+- **Troncare, non arrotondare:** `formatRatio` mostra 4,4999 come "4,49:1" e non "4,5:1", e `passesAA` confronta il valore esatto. Così il numero mostrato non sembra mai superare una soglia che non supera.
+- **`minmax(0, 1fr)`:** a 320px i campi uscivano di 36px dalla pagina. Una colonna di griglia "automatica" non scende sotto la larghezza minima del contenuto, e un `<input>` ne ha una sua, circa 20 caratteri. `minmax(0, 1fr)` permette alla colonna di restringersi. L'ha mostrato lo screenshot, non la misura: in modalità telefono Chrome allarga la finestra per farci stare la pagina, quindi va confrontata con la larghezza dello schermo.
+
+### Da consolidare
+
+Con `npm run dev` attivo scrivi `#767676` su `#ffffff`: il testo normale supera AA per poco (4,54:1). Poi prova `#777777`: non lo supera più (4,47:1). Infine in `src/App.tsx` cambia il valore iniziale `useState("#10122c")` in `useState("#ea7b9c")` e salva: con il rosa del portfolio come testo il risultato è 2,64:1, che non basta nemmeno per il testo grande. È il motivo per cui nel portfolio il rosa si usa solo come sfondo. Rimetti `#10122c`.
