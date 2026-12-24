@@ -4,16 +4,16 @@ Questo file raccoglie i concetti affrontati costruendo Contrasto AA. A ogni mile
 
 ## Percorso
 
-Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verificata.
+Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verificata. Si sviluppa in locale con un commit a fine tappa; il push si fa una sola volta, alla tappa 8.
 
 - [x] 1. Il progetto nasce con Vite, React e TypeScript
 - [x] 2. Prima pubblicazione: repo su GitHub e demo su Vercel
-- [ ] 3. Font del portfolio: il primo aggiornamento che Vercel ripubblica da solo (tre pacchetti, da approvare)
+- [x] 3. Font del portfolio, ospitati insieme al sito
 - [ ] 4. Funzioni tipizzate: dal codice esadecimale al rapporto di contrasto
 - [ ] 5. Primi test con Vitest (nuova dipendenza, da approvare)
 - [ ] 6. Input controllati: i due colori e l'esito AA
 - [ ] 7. La variante leggibile più vicina, con i suoi test
-- [ ] 8. Rifinitura e README: accessibilità, metadati, screenshot, cosa si è imparato
+- [ ] 8. Rifinitura e pubblicazione: accessibilità, metadati, README con screenshot e cosa si è imparato, poi il push finale
 - [ ] 9. Nel portfolio: la scheda del progetto nella sezione Progetti
 
 ## Milestone 1 — Il progetto nasce con Vite
@@ -42,3 +42,16 @@ Con `npm run dev` attivo, cambia in `src/App.tsx` il testo del paragrafo `lead` 
 ### Da consolidare
 
 Su GitHub apri la lista dei commit e clicca la spunta verde accanto a `f057106`, poi "Details". Nel log della build su Vercel cerca le righe di `tsc -b` e `vite build`: sono le stesse di `npm run build` sul Mac, con gli stessi nomi di file.
+
+## Milestone 3 — I font del portfolio
+
+- **Una dipendenza con un motivo:** i tre font danno a Contrasto AA l'identità del portfolio: Bricolage Grotesque per i titoli, DM Sans per i testi, Space Mono per le etichette. Sono pacchetti di Fontsource con licenza libera (OFL): contengono solo i file dei font e un CSS con le regole `@font-face`, senza altre dipendenze.
+- **`dependencies` e `devDependencies`:** i font finiscono nel sito pubblicato, quindi stanno in `dependencies`, insieme a React. In `devDependencies` ci sono gli strumenti che servono solo a costruirlo, come TypeScript e Vite.
+- **Importare un CSS da JavaScript:** in `src/main.tsx` una riga come `import "@fontsource-variable/dm-sans";` non porta variabili: dice a Vite di includere quel CSS. Nella build Vite copia i file `.woff2` in `dist/assets/` con un nome con hash, e il browser li scarica dallo stesso indirizzo del sito, senza servizi esterni come Google Fonts.
+- **Font variabili:** un solo file contiene tutti gli spessori, su un asse chiamato `wght`. Bricolage ha anche l'asse `opsz`, la dimensione ottica: importando `opsz.css` i titoli grandi prendono un disegno più deciso. Space Mono non è variabile, quindi importiamo solo lo spessore 700, l'unico usato.
+- **Gruppi di caratteri (`unicode-range`):** ogni font è diviso in gruppi (latino, latino esteso, vietnamita). La build contiene 11 file, ma il browser ne scarica solo 3, quelli latini (circa 129 kB), perché la pagina usa solo quei caratteri.
+- **Nomi che coincidono e font di riserva:** il CSS di Fontsource dichiara per esempio `font-family: "DM Sans Variable"`, lo stesso nome del token `--font-body`. Con un nome diverso il browser userebbe in silenzio il font di riserva scritto dopo nel token, come `system-ui`. Lo usa anche per un istante mentre il font si scarica (`font-display: swap`), così il testo non resta mai invisibile.
+
+### Da consolidare
+
+Con `npm run dev` attivo apri gli strumenti per sviluppatori del browser. In Network, con il filtro "Font", ricarica la pagina: compaiono solo i tre file `latin`. Poi in Elements seleziona il titolo e, nella scheda Computed, scorri fino a "Rendered Fonts": c'è Bricolage Grotesque. Infine in `src/index.css` cambia `"DM Sans Variable"` in `"DM Sans Variabile"` dentro `--font-body`: il testo passa al font di sistema senza nessun errore. Rimetti il nome giusto.

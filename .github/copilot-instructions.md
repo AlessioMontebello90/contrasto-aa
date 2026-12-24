@@ -19,7 +19,7 @@ Contrasto AA è un piccolo strumento web: confronta due colori, calcola il loro 
 
 - React, TypeScript in modalità strict e Vite, come il portfolio. È una pagina unica (`index.html` → `src/main.tsx` → `src/App.tsx`) senza backend: i calcoli avvengono nel browser.
 - La logica dei colori (lettura del codice esadecimale, luminanza, rapporto di contrasto, variante più vicina) va in funzioni pure e tipizzate, separate dai componenti, così si può testare da sola.
-- Stile neo-brutalista del portfolio: riusa i token in `:root` di `src/index.css` (carta, inchiostro, rosa/oro/azzurro, bordi, ombre piene, `--radius`). I colori pop sono solo sfondi con testo `--color-ink` sopra; verifica il contrasto (WCAG AA) quando abbini testo e sfondo.
+- Stile neo-brutalista del portfolio: riusa i token in `:root` di `src/index.css` (carta, inchiostro, rosa/oro/azzurro, bordi, ombre piene, `--radius`) e gli stessi font, ospitati in locale con Fontsource e importati in `src/main.tsx` (Bricolage Grotesque per i titoli, DM Sans per i testi, Space Mono per le etichette). I colori pop sono solo sfondi con testo `--color-ink` sopra; verifica il contrasto (WCAG AA) quando abbini testo e sfondo.
 - Accessibilità WCAG 2.2 AA: ogni campo ha la sua etichetta, l'esito non si capisce solo dal colore, navigazione da tastiera con focus visibile, un solo `h1`, layout leggibile da 320px, `prefers-reduced-motion` rispettato.
 - Non aggiungere dipendenze senza una motivazione concreta e senza parlarne prima.
 - Non inventare contenuti, risultati o immagini: chiedi ad Alessio ciò che manca. Niente dati o nomi di clienti e datori di lavoro.
@@ -29,11 +29,12 @@ Contrasto AA è un piccolo strumento web: confronta due colori, calcola il loro 
 - `npm run typecheck` controlla i tipi TypeScript.
 - `npm run build` controlla i tipi e crea la build di produzione in `dist/`.
 - Per l'anteprima locale usa `npm run dev`; controlla la pagina a 320px e su desktop.
-- Prima di ogni push: `npm run typecheck` e `npm run build`.
+- A fine tappa e prima del push: `npm run typecheck` e `npm run build`.
 
 ## Pubblicazione
 
 - Repo pubblica `AlessioMontebello90/contrasto-aa` sull'account GitHub personale. Demo su Vercel (piano Hobby, gratuito): ogni push su `main` ripubblica il sito.
+- Ritmo scelto da Alessio: si sviluppa in locale, con un commit a fine tappa e nessun push. Il push si fa una sola volta, alla tappa 8, a progetto finito e verificato; poi la scheda nel portfolio e si passa al progetto successivo. Fino ad allora online resta la pagina "In costruzione".
 - Nel terminale l'account `gh` attivo non è quello personale: identità e credenziali dell'account personale sono impostate nella configurazione locale di questa repo.
 - Modifiche alla configurazione di git, commit e push li fa Alessio, oppure si fanno solo su sua richiesta esplicita.
 
