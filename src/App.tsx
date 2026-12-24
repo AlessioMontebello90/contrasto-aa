@@ -62,7 +62,6 @@ export function App() {
         Confronta due colori, calcola il loro contrasto secondo le WCAG e
         propone la variante leggibile più vicina.
       </p>
-      <p className="status">In costruzione</p>
 
       <section className="tool-section" aria-labelledby="colori-titolo">
         <h2 id="colori-titolo" className="section-title">

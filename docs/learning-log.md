@@ -109,3 +109,16 @@ Con `npm run dev` attivo scrivi `#767676` su `#ffffff`: il testo normale supera 
 ### Da consolidare
 
 Con `npm run dev` attivo scrivi `#999999` su `#ffffff`, premi Tab fino al pulsante e poi Invio: il campo diventa `#767676` e il focus ci torna sopra. Poi in `src/contrast.ts` cambia `step < 20` in `step < 3` e salva: la variante proposta diventa `#737373`, più scura del necessario, e `npm test` lo segnala con 2 test falliti. Rimetti `20`.
+
+## Milestone 8 — Rifinitura e pubblicazione
+
+- **Fine dei lavori in corso:** l'etichetta "In costruzione" è sparita dalla pagina e dal README, insieme alle regole CSS rimaste senza uso.
+- **Metadati con l'indirizzo definitivo:** `canonical` dice ai motori di ricerca qual è l'indirizzo ufficiale della pagina; i tag `og:*` (Open Graph) decidono titolo e descrizione dell'anteprima quando il link viene condiviso.
+- **Uno screenshot vero:** catturato da Chrome sulla build di produzione, con un esempio che mostra tutte le parti dello strumento (`#d65a8a` su carta: 3,63:1 e la variante `#bd4f7a`). È un WebP di 1200×750 da 25 kB, con un testo alternativo che descrive cosa si vede.
+- **Controllo automatico con axe-core:** nessun problema sulla pagina. L'unica segnalazione è il testo normale dell'anteprima quando i colori scelti non bastano: è voluto, ed è anche una conferma dei calcoli, perché axe boccia il testo normale e promuove quello grande, come lo strumento.
+- **Spaziatura del testo (WCAG 1.4.12):** con righe, lettere e parole più distanziate niente si taglia e niente esce dalla pagina, nemmeno a 320px.
+- **Un solo push:** tipi, test e build si controllano in locale; dopo il push Vercel ripete la build e pubblica. La tappa si spunta dopo il controllo del sito online.
+
+### Da consolidare
+
+Sul sito online apri gli strumenti per sviluppatori e, in Elements, trova `<link rel="canonical">` dentro `<head>`. Poi incolla l'indirizzo della demo nel [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/): l'anteprima usa il titolo e la descrizione dei tag `og:`.

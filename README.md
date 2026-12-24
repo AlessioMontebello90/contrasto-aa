@@ -1,10 +1,37 @@
 # Contrasto AA
 
-Confronta due colori, calcola il loro contrasto secondo le WCAG e propone la variante leggibile più vicina.
+Confronta due colori, calcola il loro contrasto secondo le WCAG 2.2 e propone la variante leggibile più vicina.
 
 **Demo:** [contrasto-aa.vercel.app](https://contrasto-aa.vercel.app)
 
-> **In costruzione.** Il progetto cresce un passo alla volta: le tappe e i concetti imparati sono nel [diario di apprendimento](docs/learning-log.md).
+![Contrasto AA con testo #d65a8a su sfondo #fffdf8: il rapporto è 3,63:1, il testo normale non supera AA e quello grande sì. Sotto, la variante più scura #bd4f7a arriva a 4,52:1, con il pulsante «Usa questa variante».](docs/screenshot.webp)
+
+## Cosa fa
+
+- Accetta i codici esadecimali nelle forme `#10122c`, `10122C` e `#fff`, e segnala subito quelli non validi.
+- Mostra un'anteprima con testo grande e normale e il rapporto di contrasto, da 1:1 a 21:1.
+- Dice se la coppia supera il livello AA per il testo normale (almeno 4,5:1) e per il testo grande (almeno 3:1). Il rapporto è troncato, mai arrotondato: 4,499 non supera 4,5.
+- Se il testo normale non basta, propone lo stesso colore più scuro o più chiaro che supera la soglia e lo applica con un clic.
+
+## Accessibilità
+
+- Ogni campo ha la sua etichetta. Un codice non valido è segnalato da un messaggio collegato al campo (`aria-invalid`, `aria-describedby`) e dal bordo tratteggiato.
+- Il risultato sta in una regione `role="status"`: gli screen reader lo leggono quando cambia.
+- Gli esiti sono scritti a parole, non affidati solo al colore.
+- Tutto si usa da tastiera, con il focus visibile. Dopo «Usa questa variante» il focus torna sul campo modificato.
+- Il layout regge da 320px e con la spaziatura del testo aumentata (WCAG 1.4.12). Con «riduci movimento» i pulsanti non si spostano.
+- Controllato con axe-core 4.14: nessun problema, a parte il testo dell'anteprima quando i colori scelti non bastano, che è proprio ciò che l'anteprima deve mostrare.
+
+## Cosa ho imparato
+
+- **Funzioni pure e tipizzate:** in [`src/contrast.ts`](src/contrast.ts) la formula delle WCAG è separata dall'interfaccia, e il tipo `Rgb | null` obbliga a gestire i codici non validi.
+- **Test con Vitest:** [`src/contrast.test.ts`](src/contrast.test.ts) contiene 25 test, verificati anche rompendo il codice apposta per controllare che fallissero.
+- **Stato e input controllati:** in [`src/App.tsx`](src/App.tsx) e [`src/ColorField.tsx`](src/ColorField.tsx) ci sono `useState`, gli eventi `onChange` e valori derivati al posto di stati duplicati.
+- **Ricerca binaria:** `closestReadable` trova in 20 dimezzamenti il passo più piccolo verso il nero o verso il bianco che supera la soglia.
+- **Accessibilità:** etichette, messaggi d'errore collegati, una regione `role="status"` e il focus gestito con un ref.
+- **Pubblicazione:** repo su GitHub e deploy automatico su Vercel; prima di andare online ogni versione passa dal controllo dei tipi e dalla build.
+
+Il percorso completo, tappa per tappa, è nel [diario di apprendimento](docs/learning-log.md).
 
 ## Avvio in locale
 
@@ -27,4 +54,4 @@ npm run dev
 
 ## Tecnologie
 
-React 19, TypeScript 7 in modalità strict, Vite 8, test con Vitest. Demo pubblicata su Vercel: ogni push su `main` la aggiorna.
+React 19, TypeScript 7 in modalità strict, Vite 8, Vitest 5. Font Bricolage Grotesque, DM Sans e Space Mono, ospitati con Fontsource. Demo pubblicata su Vercel: ogni push su `main` la aggiorna.

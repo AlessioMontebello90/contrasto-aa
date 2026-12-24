@@ -35,7 +35,7 @@ Contrasto AA è un piccolo strumento web: confronta due colori, calcola il loro 
 ## Pubblicazione
 
 - Repo pubblica `AlessioMontebello90/contrasto-aa` sull'account GitHub personale. Demo su Vercel (piano Hobby, gratuito): ogni push su `main` ripubblica il sito.
-- Ritmo scelto da Alessio: si sviluppa in locale, con un commit a fine tappa e nessun push. Il push si fa una sola volta, alla tappa 8, a progetto finito e verificato; poi la scheda nel portfolio e si passa al progetto successivo. Fino ad allora online resta la pagina "In costruzione".
+- Ritmo scelto da Alessio: si sviluppa in locale, con un commit a fine tappa e nessun push; il push si fa a progetto finito e verificato (tappa 8). Poi la scheda nel portfolio e si passa al progetto successivo.
 - Nel terminale l'account `gh` attivo non è quello personale: identità e credenziali dell'account personale sono impostate nella configurazione locale di questa repo.
 - Modifiche alla configurazione di git, commit e push li fa Alessio, oppure si fanno solo su sua richiesta esplicita.
 
