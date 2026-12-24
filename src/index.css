@@ -1,0 +1,100 @@
+/* Token dello stile neo-brutalista, ripresi dal portfolio (css/style.css).
+   Contrasti WCAG verificati: inchiostro su carta 18:1, su oro 10:1, su azzurro 8:1, su rosa 6,8:1. */
+:root {
+  color-scheme: light;
+  --color-paper: #fffdf8;
+  --color-paper-band: #f6f1e7;
+  --color-ink: #10122c;
+  /* Testo secondario: solo su carta (9:1). Sui fondi pop usare sempre --color-ink. */
+  --color-ink-soft: #44465f;
+  /* Colori pop: solo come sfondo, con testo --color-ink sopra. */
+  --color-pink: #ea7b9c;
+  --color-gold: #edb753;
+  --color-sky: #6db6d0;
+  --border: 2px solid var(--color-ink);
+  --border-thick: 3px solid var(--color-ink);
+  --radius: 0;
+  --shadow-offset: 4px;
+  --shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--color-ink);
+  --shadow-raised: 6px 6px 0 0 var(--color-ink);
+  --shadow-large: 8px 8px 0 0 var(--color-ink);
+  --shadow-pressed: 0 0 0 0 var(--color-ink);
+  --duration-snap: 140ms;
+  --font-body: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --width-page: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-pink);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+.page {
+  width: min(var(--width-page), calc(100% - 3rem));
+  margin-inline: auto;
+  padding-block: clamp(3rem, 10vw, 7rem);
+}
+
+/* Etichette in stile "chip", come nel portfolio. */
+.eyebrow,
+.status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0 0 1.4rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+}
+
+.status {
+  display: inline-block;
+  margin: 2rem 0 0;
+  padding: 0.3rem 0.55rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-gold);
+  box-shadow: var(--shadow);
+  line-height: 1.2;
+}
