@@ -12,7 +12,7 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 - [x] 4. Funzioni tipizzate: dal codice esadecimale al rapporto di contrasto
 - [x] 5. Primi test con Vitest
 - [x] 6. Input controllati: i due colori e l'esito AA
-- [ ] 7. La variante leggibile più vicina, con i suoi test
+- [x] 7. La variante leggibile più vicina, con i suoi test
 - [ ] 8. Rifinitura e pubblicazione: accessibilità, metadati, README con screenshot e cosa si è imparato, poi il push finale
 - [ ] 9. Nel portfolio: la scheda del progetto nella sezione Progetti
 
@@ -95,3 +95,17 @@ Lancia `npm test` e leggi i nomi dei test. Poi in `src/contrast.ts` cambia il pr
 ### Da consolidare
 
 Con `npm run dev` attivo scrivi `#767676` su `#ffffff`: il testo normale supera AA per poco (4,54:1). Poi prova `#777777`: non lo supera più (4,47:1). Infine in `src/App.tsx` cambia il valore iniziale `useState("#10122c")` in `useState("#ea7b9c")` e salva: con il rosa del portfolio come testo il risultato è 2,64:1, che non basta nemmeno per il testo grande. È il motivo per cui nel portfolio il rosa si usa solo come sfondo. Rimetti `#10122c`.
+
+## Milestone 7 — La variante leggibile più vicina
+
+- **Mescolare due colori:** `mix(from, to, amount)` sposta ogni canale verso l'altro colore: con 0 resta uguale, con 1 diventa l'altro, con 0,5 è a metà strada. Mescolato con il nero, un colore resta della stessa tinta ma più scuro: il rosa `#ea7b9c` diventa `#ae5c74`, con quasi lo stesso rapporto tra rosso e verde. Con il bianco diventa più chiaro.
+- **Ricerca binaria:** per trovare il passo più piccolo che supera la soglia non si provano tutti i valori. Si prova a metà strada, si tiene la metà che contiene la risposta e si ricomincia: dopo 20 dimezzamenti l'incertezza è meno di un milionesimo. Funziona perché, andando verso il nero o verso il bianco, una volta superata la soglia non si torna indietro.
+- **La strada più corta:** se funzionano sia scurire sia schiarire, vince la variante più vicina all'originale, misurata sommando le differenze dei tre canali al quadrato. Per AA una delle due strade funziona sempre: con lo sfondo peggiore il migliore tra nero e bianco arriva comunque a 4,58:1 (su 20.000 colori a caso il minimo trovato è 4,59).
+- **Test che possono fallire:** con la ricerca che restituiva l'ultimo punto sotto la soglia (`low` invece di `high`) sono falliti 5 test; con la scelta tra scurire e schiarire invertita, solo quello scritto per quella scelta.
+- **Un pulsante e il suo evento:** `<button type="button" onClick={() => onUse(variantHex)}>` chiama la funzione ricevuta come prop. `type="button"` dice che il pulsante non invia un modulo. Con la tastiera si attiva con Invio o Spazio senza codice in più: è il vantaggio di usare un vero `<button>`.
+- **`useRef` e focus:** dopo il clic il testo supera AA e il pulsante sparisce; senza accorgimenti il focus finirebbe sulla pagina e chi usa la tastiera perderebbe il segno. Il ref del campo del testo, passato come prop (si può da React 19), permette di chiamare `focus()`: il focus va sul campo che è cambiato e gli screen reader leggono il risultato nuovo.
+- **Il pulsante del portfolio:** fondo oro, bordo e ombra piena; con il mouse si solleva, al clic entra nell'ombra. Con "riduci movimento" niente spostamenti né transizioni: cambia solo l'ombra.
+
+### Da consolidare
+
+Con `npm run dev` attivo scrivi `#999999` su `#ffffff`, premi Tab fino al pulsante e poi Invio: il campo diventa `#767676` e il focus ci torna sopra. Poi in `src/contrast.ts` cambia `step < 20` in `step < 3` e salva: la variante proposta diventa `#737373`, più scura del necessario, e `npm test` lo segnala con 2 test falliti. Rimetti `20`.

@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type Ref } from "react";
 import { toHex, type Rgb } from "./contrast";
 
 type ColorFieldProps = {
@@ -6,9 +6,10 @@ type ColorFieldProps = {
   value: string;
   color: Rgb | null;
   onChange: (value: string) => void;
+  ref?: Ref<HTMLInputElement>;
 };
 
-export function ColorField({ label, value, color, onChange }: ColorFieldProps) {
+export function ColorField({ label, value, color, onChange, ref }: ColorFieldProps) {
   const inputId = useId();
   const errorId = useId();
   const isInvalid = color === null;
@@ -23,6 +24,7 @@ export function ColorField({ label, value, color, onChange }: ColorFieldProps) {
           aria-hidden="true"
         />
         <input
+          ref={ref}
           id={inputId}
           type="text"
           value={value}

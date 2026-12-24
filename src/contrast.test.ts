@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  closestReadable,
   contrastRatio,
   formatRatio,
+  mix,
   parseHex,
   passesAA,
   relativeLuminance,
@@ -117,5 +119,67 @@ describe("toHex", () => {
 
   it("fa il percorso inverso di parseHex", () => {
     expect(toHex(hex("#ABC"))).toBe("#aabbcc");
+  });
+});
+
+describe("mix", () => {
+  it("con 0 resta il primo colore, con 1 diventa il secondo", () => {
+    const pink = hex("#ea7b9c");
+
+    expect(mix(pink, hex("#000"), 0)).toEqual(pink);
+    expect(mix(pink, hex("#000"), 1)).toEqual({ r: 0, g: 0, b: 0 });
+  });
+
+  it("con 0,5 è a metà strada", () => {
+    expect(mix(hex("#000"), hex("#fff"), 0.5)).toEqual({ r: 128, g: 128, b: 128 });
+  });
+});
+
+describe("closestReadable", () => {
+  it("lascia com'è un colore che supera già la soglia", () => {
+    expect(closestReadable(hex("#10122c"), hex("#fffdf8"), "normal")).toEqual(hex("#10122c"));
+  });
+
+  it("trova il grigio più chiaro che supera AA su bianco: #767676", () => {
+    expect(toHex(closestReadable(hex("#777777"), hex("#ffffff"), "normal"))).toBe("#767676");
+  });
+
+  it("scurisce il rosa su carta tenendo la stessa tinta", () => {
+    const pink = hex("#ea7b9c");
+    const paper = hex("#fffdf8");
+    const variant = closestReadable(pink, paper, "normal");
+
+    expect(passesAA(contrastRatio(variant, paper), "normal")).toBe(true);
+    expect(relativeLuminance(variant)).toBeLessThan(relativeLuminance(pink));
+    expect(variant.r / variant.g).toBeCloseTo(pink.r / pink.g, 1);
+  });
+
+  it("su uno sfondo scuro schiarisce il testo", () => {
+    const gray = hex("#6a6a6a");
+    const ink = hex("#10122c");
+    const variant = closestReadable(gray, ink, "normal");
+
+    expect(passesAA(contrastRatio(variant, ink), "normal")).toBe(true);
+    expect(relativeLuminance(variant)).toBeGreaterThan(relativeLuminance(gray));
+  });
+
+  it("per il testo grande si ferma appena supera 3", () => {
+    const white = hex("#ffffff");
+    const ratio = contrastRatio(closestReadable(hex("#999999"), white, "large"), white);
+
+    expect(ratio).toBeGreaterThanOrEqual(3);
+    expect(ratio).toBeLessThan(3.1);
+  });
+
+  it("tra scurire e schiarire sceglie la strada più corta", () => {
+    // Su un grigio medio funzionano tutte e due: conta da quale lato parte il testo.
+    const mid = hex("#767676");
+
+    expect(relativeLuminance(closestReadable(hex("#7a7a7a"), mid, "normal"))).toBeLessThan(
+      relativeLuminance(mid),
+    );
+    expect(relativeLuminance(closestReadable(hex("#b0b0b0"), mid, "normal"))).toBeGreaterThan(
+      relativeLuminance(mid),
+    );
   });
 });

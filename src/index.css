@@ -107,7 +107,8 @@ h1 {
 }
 
 .section-title,
-.ratio-label {
+.ratio-label,
+.suggestion-title {
   margin: 0 0 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -267,4 +268,89 @@ h1 {
 
 .verdict-chip[data-passes="true"] {
   background: var(--color-sky);
+}
+
+/* Variante leggibile */
+
+.suggestion {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding: 1.25rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-paper-band);
+}
+
+.suggestion p {
+  margin: 0;
+}
+
+.suggestion-body {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.suggestion-sample {
+  display: grid;
+  flex: none;
+  width: 3.1rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.suggestion code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* Pulsante "premibile" come nel portfolio: con il mouse si solleva, al clic entra nella propria ombra. */
+.button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-gold);
+  box-shadow: var(--shadow);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform var(--duration-snap) ease-out,
+    box-shadow var(--duration-snap) ease-out;
+}
+
+/* Solo con un mouse: sui touch l'hover resterebbe "incollato" dopo il tocco. */
+@media (hover: hover) {
+  .button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+.button:active {
+  transform: translate(var(--shadow-offset), var(--shadow-offset));
+  box-shadow: var(--shadow-pressed);
+}
+
+/* Con movimento ridotto lo stato resta visibile nell'ombra, senza spostamenti. */
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
 }

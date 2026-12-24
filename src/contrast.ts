@@ -81,3 +81,58 @@ export function toHex(color: Rgb): string {
   const channel = (value: number) => value.toString(16).padStart(2, "0");
   return `#${channel(color.r)}${channel(color.g)}${channel(color.b)}`;
 }
+
+const BLACK: Rgb = { r: 0, g: 0, b: 0 };
+const WHITE: Rgb = { r: 255, g: 255, b: 255 };
+
+/** Mescola due colori: con amount 0 resta `from`, con 1 diventa `to`, con 0,5 è a metà strada. */
+export function mix(from: Rgb, to: Rgb, amount: number): Rgb {
+  const channel = (start: number, end: number) => Math.round(start + (end - start) * amount);
+  return { r: channel(from.r, to.r), g: channel(from.g, to.g), b: channel(from.b, to.b) };
+}
+
+// Ricerca binaria: il passo più piccolo da `text` verso `target` che supera la soglia.
+// A ogni giro si prova il punto a metà e si tiene la metà che contiene la risposta.
+function towardsReadable(text: Rgb, target: Rgb, background: Rgb, size: TextSize): Rgb {
+  let low = 0; // qui il testo non supera ancora la soglia
+  let high = 1; // qui il testo è diventato `target`
+
+  for (let step = 0; step < 20; step++) {
+    const middle = (low + high) / 2;
+
+    if (passesAA(contrastRatio(mix(text, target, middle), background), size)) {
+      high = middle;
+    } else {
+      low = middle;
+    }
+  }
+
+  return mix(text, target, high);
+}
+
+// Quanto due colori sono lontani: le differenze dei tre canali, al quadrato perché non si annullino tra loro.
+function distance(a: Rgb, b: Rgb): number {
+  return (a.r - b.r) ** 2 + (a.g - b.g) ** 2 + (a.b - b.b) ** 2;
+}
+
+/**
+ * Il colore più vicino a `text` che supera AA su `background`: lo stesso colore scurito verso il nero
+ * o schiarito verso il bianco. Se `text` supera già la soglia, resta com'è.
+ */
+export function closestReadable(text: Rgb, background: Rgb, size: TextSize): Rgb {
+  if (passesAA(contrastRatio(text, background), size)) {
+    return text;
+  }
+
+  const darker = towardsReadable(text, BLACK, background, size);
+  const lighter = towardsReadable(text, WHITE, background, size);
+  const darkerPasses = passesAA(contrastRatio(darker, background), size);
+  const lighterPasses = passesAA(contrastRatio(lighter, background), size);
+
+  if (darkerPasses && lighterPasses) {
+    return distance(darker, text) <= distance(lighter, text) ? darker : lighter;
+  }
+
+  // Per AA almeno una delle due strade funziona sempre: con lo sfondo peggiore, nero o bianco arrivano a 4,58:1.
+  return darkerPasses ? darker : lighter;
+}
