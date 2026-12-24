@@ -2,6 +2,8 @@
 
 Confronta due colori, calcola il loro contrasto secondo le WCAG e propone la variante leggibile più vicina.
 
+**Demo:** [contrasto-aa.vercel.app](https://contrasto-aa.vercel.app)
+
 > **In costruzione.** Il progetto cresce un passo alla volta: le tappe e i concetti imparati sono nel [diario di apprendimento](docs/learning-log.md).
 
 ## Avvio in locale
@@ -24,4 +26,4 @@ npm run dev
 
 ## Tecnologie
 
-React 19, TypeScript 7 in modalità strict, Vite 8.
+React 19, TypeScript 7 in modalità strict, Vite 8. Demo pubblicata su Vercel: ogni push su `main` la aggiorna.

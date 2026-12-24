@@ -7,13 +7,13 @@ Questo file raccoglie i concetti affrontati costruendo Contrasto AA. A ogni mile
 Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verificata.
 
 - [x] 1. Il progetto nasce con Vite, React e TypeScript
-- [ ] 2. Prima pubblicazione: repo su GitHub e demo su Vercel
+- [x] 2. Prima pubblicazione: repo su GitHub e demo su Vercel
 - [ ] 3. Font del portfolio: il primo aggiornamento che Vercel ripubblica da solo (tre pacchetti, da approvare)
 - [ ] 4. Funzioni tipizzate: dal codice esadecimale al rapporto di contrasto
 - [ ] 5. Primi test con Vitest (nuova dipendenza, da approvare)
 - [ ] 6. Input controllati: i due colori e l'esito AA
 - [ ] 7. La variante leggibile più vicina, con i suoi test
-- [ ] 8. Rifinitura e README: accessibilità, metadati, screenshot, link alla demo
+- [ ] 8. Rifinitura e README: accessibilità, metadati, screenshot, cosa si è imparato
 - [ ] 9. Nel portfolio: la scheda del progetto nella sezione Progetti
 
 ## Milestone 1 — Il progetto nasce con Vite
@@ -29,3 +29,16 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 ### Da consolidare
 
 Con `npm run dev` attivo, cambia in `src/App.tsx` il testo del paragrafo `lead` e salva: la pagina si aggiorna da sola, senza ricaricare. Poi in `src/main.tsx` cambia `"root"` in `"radice"`: la pagina resta bianca e nella console del browser compare l'errore scritto nell'`if`. Rimetti `"root"`.
+
+## Milestone 2 — Prima pubblicazione su GitHub e Vercel
+
+- **"Pubblica su GitHub" di VS Code:** con un clic crea la repo con l'account collegato a VS Code, poi esegue `git init`, un primo commit, `git remote add origin` e il push. È comodo, ma fa alcune scelte da solo: la repo era nata privata e il commit si chiamava "first commit". Il push è fallito, quindi non è uscito niente; la repo, ancora vuota, è diventata pubblica con `gh repo edit --visibility public`.
+- **Autore e credenziali sono due cose separate:** l'autore è un nome e un'email scritti dentro il commit (`user.name`, `user.email`); le credenziali decidono chi può caricare i file. Il primo commit aveva preso l'identità globale del Mac, non quella personale. `git config` senza `--global` scrive in `.git/config`: vale solo per questa repo e vince sulle impostazioni globali.
+- **"Repository not found":** il push usava le credenziali salvate sul Mac, di un account che non vede la repo privata. A chi non ha accesso GitHub risponde "non trovata", non "accesso negato", per non rivelare che la repo esiste. Ora un *credential helper* locale chiede a `gh` il token dell'account personale al momento del push, senza salvarlo in un file.
+- **`git commit --amend --reset-author`:** sostituisce l'ultimo commit con uno nuovo, qui con l'identità personale e un messaggio chiaro. Si usa solo prima del push: dopo, bisognerebbe riscrivere una cronologia già pubblica.
+- **Pubblicazione automatica con Vercel:** a ogni push su `main` Vercel scarica il codice, esegue `npm install` e la build su computer Linux e mette online `dist/`. Per questo `package-lock.json` deve contenere anche le versioni Linux dei programmi. Con il preset Vite, se `package.json` ha uno script `build`, Vercel esegue quello, compreso `tsc -b`: con un errore di tipo la build fallisce e resta online la versione precedente. L'esito compare su GitHub, come spunta accanto al commit.
+- **Stessa build in locale e online:** i file in `dist/assets/` hanno nel nome un'impronta del contenuto (*hash*), per esempio `index-Cf3LWsAr.js`. Nome uguale in locale e online significa contenuto uguale: online c'è esattamente la versione provata sul Mac.
+
+### Da consolidare
+
+Su GitHub apri la lista dei commit e clicca la spunta verde accanto a `f057106`, poi "Details". Nel log della build su Vercel cerca le righe di `tsc -b` e `vite build`: sono le stesse di `npm run build` sul Mac, con gli stessi nomi di file.
