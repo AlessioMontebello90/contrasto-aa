@@ -26,3 +26,6 @@ dist-ssr
 # graphify: file locali dello strumento di analisi del codice
 .graphify/
 .graphifyignore
+
+# graphify-axet
+.graphify/

@@ -13,8 +13,8 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 - [x] 5. Primi test con Vitest
 - [x] 6. Input controllati: i due colori e l'esito AA
 - [x] 7. La variante leggibile più vicina, con i suoi test
-- [ ] 8. Rifinitura e pubblicazione: accessibilità, metadati, README con screenshot e cosa si è imparato, poi il push finale
-- [ ] 9. Nel portfolio: la scheda del progetto nella sezione Progetti
+- [x] 8. Rifinitura e pubblicazione: accessibilità, metadati, README con screenshot e cosa si è imparato, poi il push finale
+- [x] 9. Nel portfolio: la scheda del progetto nella sezione Progetti
 
 ## Milestone 1 — Il progetto nasce con Vite
 
@@ -117,8 +117,19 @@ Con `npm run dev` attivo scrivi `#999999` su `#ffffff`, premi Tab fino al pulsan
 - **Uno screenshot vero:** catturato da Chrome sulla build di produzione, con un esempio che mostra tutte le parti dello strumento (`#d65a8a` su carta: 3,63:1 e la variante `#bd4f7a`). È un WebP di 1200×750 da 25 kB, con un testo alternativo che descrive cosa si vede.
 - **Controllo automatico con axe-core:** nessun problema sulla pagina. L'unica segnalazione è il testo normale dell'anteprima quando i colori scelti non bastano: è voluto, ed è anche una conferma dei calcoli, perché axe boccia il testo normale e promuove quello grande, come lo strumento.
 - **Spaziatura del testo (WCAG 1.4.12):** con righe, lettere e parole più distanziate niente si taglia e niente esce dalla pagina, nemmeno a 320px.
-- **Un solo push:** tipi, test e build si controllano in locale; dopo il push Vercel ripete la build e pubblica. La tappa si spunta dopo il controllo del sito online.
+- **Un solo push:** tipi, test e build si controllano in locale; dopo il push Vercel ripete la build e pubblica. Online ci sono gli stessi file della build provata in locale (stesso nome con hash), e da telefono lo strumento funziona: font caricati, 3,63:1, variante `#bd4f7a` applicata con un tocco e focus sul campo del testo.
 
 ### Da consolidare
 
 Sul sito online apri gli strumenti per sviluppatori e, in Elements, trova `<link rel="canonical">` dentro `<head>`. Poi incolla l'indirizzo della demo nel [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/): l'anteprima usa il titolo e la descrizione dei tag `og:`.
+
+## Milestone 9 — Nel portfolio e su GitHub
+
+- **La scheda nel portfolio:** la sezione Progetti mostra Contrasto AA come una cartuccia arcade, con screenshot, descrizione, tecnologie e i link "Demo" e "Codice". Il lavoro è nella repo del portfolio, con i dati separati dalla grafica (`src/data/projects.ts`) come per le esperienze.
+- **Schermate per il README:** in `docs/screenshots/` ci sono la pagina da telefono, il caso con sfondo scuro e il codice non valido, catturati dalla build vera e descritti nel README con un testo alternativo. L'area da fotografare si calcola dalle misure degli elementi, così l'inquadratura resta giusta anche se la pagina cambia.
+- **Anteprima per la condivisione:** `docs/social-preview.png` (1280×640, 100 kB) è composta in una pagina HTML con gli stessi font e fotografata da Chrome. Su GitHub si carica a mano, in Settings → General → Social preview: è l'immagine che compare quando qualcuno condivide il link della repo.
+- **Progetto chiuso:** tutte le tappe sono spuntate. Le lezioni utili per i prossimi progetti (git configurato prima del primo commit, ritmo di lavoro, nome libero su Vercel) sono nel piano dei progetti del portfolio.
+
+### Da consolidare
+
+Dopo il push apri la repo su GitHub e scorri il README fino a "Schermate". Poi carica `docs/social-preview.png` come anteprima della repo e incolla il link della repo nel [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/): ora l'anteprima ha anche l'immagine.
